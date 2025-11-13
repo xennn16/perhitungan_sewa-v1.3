@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Sewa Bagian-bagian jalan</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff; /* Biru muda */
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #000080; /* Biru tua */
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffe0; /* Kuning muda */
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #000080; /* Biru tua */
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #0000a0;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #e0ffff; /* Biru sangat muda */
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Kalkulator Sewa Bagian-bagian Jalan</h1>
+    <div class="container">
+        <form id="calculatorForm">
+            <label for="jenisSewa">Jenis Sewa:</label>
+            <select id="jenisSewa" onchange="updateFields()">
+                <option value="">Pilih Jenis Sewa</option>
+                <option value="bawahTanah">Utilitas Bawah Tanah (Penempatan Kabel/Pipa)</option>
+                <option value="reklame">Reklame (Pemasangan Papan Reklame/Baliho)</option>
+                <option value="jembatan">Pemasangan Media Iklan di pada bangunan jembatan </option>
+            </select>
+
+            <!-- Fields for Bawah Tanah -->
+            <div id="bawahTanahFields" class="hidden">
+                <label for="panjang">Panjang Galian (m):</label>
+                <input type="number" id="panjang" step="0.01">
+                <label for="lebarAtas">Lebar Atas Galian (m):</label>
+                <input type="number" id="lebarAtas" step="0.01">
+                <label for="lebarBawah">Lebar Bawah Galian (m):</label>
+                <input type="number" id="lebarBawah" step="0.01">
+                <label for="tinggi">Tinggi/Kedalaman Galian (m):</label>
+                <input type="number" id="tinggi" step="0.01">
+            </div>
+
+            <!-- Fields for Reklame -->
+            <div id="reklameFields" class="hidden">
+                <label for="panjangReklame">Panjang Papan Reklame (m):</label>
+                <input type="number" id="panjangReklame" step="0.01">
+                <label for="lebarReklame">Lebar Papan Reklame (m):</label>
+                <input type="number" id="lebarReklame" step="0.01">
+                <label for="tinggiReklame">Tinggi Struktur Reklame dari Permukaan Tanah ke Bagian Teratas (m):</label>
+                <input type="number" id="tinggiReklame" step="0.01">
+                <label for="jumlahTiang">Jumlah Tiang:</label>
+                <input type="number" id="jumlahTiang" value="2" step="1">
+            </div>
+
+            <!-- Fields for Jembatan -->
+            <div id="jembatanFields" class="hidden">
+                <label for="panjangJembatan">Panjang Ruang Tayang Media Iklan (m):</label>
+                <input type="number" id="panjangJembatan" step="0.01">
+                <label for="lebarJembatan">Lebar Ruang Tayang Media Iklan (m):</label>
+                <input type="number" id="lebarJembatan" step="0.01">
+            </div>
+
+            <label for="nilaiTanah">Nilai Tanah/Bangunan per m²:</label>
+            <select id="nilaiTanah">
+                <option value="">Pilih Nilai</option>
+                <option value="2178000">JLN Saleh Sungkar 1 (Mataram) - Rp 2,178,000</option>
+                <option value="563625">Rumak - BTS Kota Gerung - Rp 563,625</option>
+                <option value="3000000">Lainnya 1 - Rp 3,000,000</option>
+                <option value="5000000">Lainnya 2 - Rp 5,000,000</option>
+                <option value="15000000">Lainnya 2 - Rp 15,000,000</option>
+            </select>
+
+            <label for="jenisUsaha">Jenis Kegiatan Usaha Penyewa:</label>
+            <select id="jenisUsaha" onchange="updateUsahaSub()">
+                <option value="">Pilih Jenis</option>
+                <option value="bisnis">Bisnis/Badan Usaha</option>
+                <option value="nonBisnis">Non Bisnis</option>
+                <option value="sosial">Sosial</option>
+            </select>
+
+            <div id="bisnisSub" class="hidden">
+                <label for="bisnisType">Tipe Bisnis:</label>
+                <select id="bisnisType">
+                    <option value="100">Bisnis/Badan Usaha (100%)</option>
+                    <option value="25">Koperasi Primer/Sekunder (25%)</option>
+                </select>
+            </div>
+
+            <div id="nonBisnisSub" class="hidden">
+                <label for="nonBisnisType">Tipe Non Bisnis:</label>
+                <select id="nonBisnisType">
+                    <option value="30">Non Bisnis (30%)</option>
+                    <option value="15">Satuan Kerja (15%)</option>
+                    <option value="10">Sarana Prasarana Pendidikan (10%)</option>
+                </select>
+            </div>
+
+            <label for="jangkaWaktu">Jangka Waktu Sewa (tahun):</label>
+            <select id="jangkaWaktu">
+                <option value="1">1 Tahun</option>
+                <option value="2">2 Tahun</option>
+                <option value="3">3 Tahun</option>
+                <option value="4">4 Tahun</option>
+                <option value="5">5 Tahun</option>
+            </select>
+
+            <label for="caraBayar">Cara Pembayaran:</label>
+            <select id="caraBayar">
+                <option value="perTahun">Per Tahun</option>
+                <option value="perBulan">Per Bulan (hanya untuk 1 tahun)</option>
+                <option value="sekaligus">Bayar Penuh (untuk >1 tahun)</option>
+            </select>
+
+            <button type="button" onclick="calculate()">Hitung Total Sewa</button>
+        </form>
+
+        <div class="result" id="result">
+            <!-- Hasil akan ditampilkan di sini -->
+        </div>
+    </div>
+
+    <script>
+        function updateFields() {
+            const jenis = document.getElementById('jenisSewa').value;
+            document.getElementById('bawahTanahFields').classList.add('hidden');
+            document.getElementById('reklameFields').classList.add('hidden');
+            document.getElementById('jembatanFields').classList.add('hidden');
+            if (jenis === 'bawahTanah') {
+                document.getElementById('bawahTanahFields').classList.remove('hidden');
+            } else if (jenis === 'reklame') {
+                document.getElementById('reklameFields').classList.remove('hidden');
+            } else if (jenis === 'jembatan') {
+                document.getElementById('jembatanFields').classList.remove('hidden');
+            }
+        }
+
+        function updateUsahaSub() {
+            const jenis = document.getElementById('jenisUsaha').value;
+            document.getElementById('bisnisSub').classList.add('hidden');
+            document.getElementById('nonBisnisSub').classList.add('hidden');
+            if (jenis === 'bisnis') {
+                document.getElementById('bisnisSub').classList.remove('hidden');
+            } else if (jenis === 'nonBisnis') {
+                document.getElementById('nonBisnisSub').classList.remove('hidden');
+            }
+        }
+
+        function calculate() {
+            const jenis = document.getElementById('jenisSewa').value;
+            const nilaiTanah = parseFloat(document.getElementById('nilaiTanah').value);
+            const jenisUsaha = document.getElementById('jenisUsaha').value;
+            const jangkaWaktu = parseInt(document.getElementById('jangkaWaktu').value);
+            const caraBayar = document.getElementById('caraBayar').value;
+
+            if (!jenis || !nilaiTanah || !jenisUsaha) {
+                alert('Harap isi semua field yang diperlukan.');
+                return;
+            }
+
+            // Hitung Luas
+            let luas = 0;
+            if (jenis === 'bawahTanah') {
+                const panjang = parseFloat(document.getElementById('panjang').value); 
+                const lebarAtas = parseFloat(document.getElementById('lebarAtas').value); 
+                const lebarBawah = parseFloat(document.getElementById('lebarBawah').value); 
+                const tinggi = parseFloat(document.getElementById('tinggi').value);
+                luas = panjang * ((lebarAtas + lebarBawah) / 2) * tinggi; // m³
+            } else if (jenis === 'reklame') {
+                const tinggiReklame = parseFloat(document.getElementById('tinggiReklame').value);
+                const jumlahTiang = parseInt(document.getElementById('jumlahTiang').value);
+                // Luas ruang vertikal: jumlah tiang × (tinggi ke atas + tinggi ke bawah)
+                // Asumsi tinggi ke bawah = tinggi ke atas
+                luas = jumlahTiang * (tinggiReklame + tinggiReklame); 
+            } else if (jenis === 'jembatan') {
+                const panjang = parseFloat(document.getElementById('panjangJembatan').value);
+                const lebar = parseFloat(document.getElementById('lebarJembatan').value);
+                luas = panjang * lebar; // 
+            }
+
+            // Koefisien
+            let koefisien = 0;
+            if (jenis === 'bawahTanah') {
+                koefisien = 0.0333; // 3.33%
+            } else if (jenis === 'reklame') {
+                koefisien = 0.0333; // 3.33% (bangunan)
+            } else if (jenis === 'jembatan') {
+                koefisien = 0.0664; // 6.64% (bangunan)
+            }
+
+            // Tarif Pokok Sewa (per tahun)
+            const tarifPokok = koefisien * luas * nilaiTanah;
+
+            // Faktor Penyesuaian Usaha
+            let faktorUsaha = 0;
+            if (jenisUsaha === 'bisnis') {
+                faktorUsaha = parseFloat(document.getElementById('bisnisType').value) / 100;
+            } else if (jenisUsaha === 'nonBisnis') {
+                faktorUsaha = parseFloat(document.getElementById('nonBisnisType').value) / 100;
+            } else if (jenisUsaha === 'sosial') {
+                faktorUsaha = 0.025; // 2.5%
+            }
+
+            // Faktor Penyesuaian Periodesasi
+            let faktorPeriodesasi = 1; // default 100%
+            if (jangkaWaktu === 1) {
+                if (caraBayar === 'perTahun') {
+                    faktorPeriodesasi = 1; // 100%
+                } else if (caraBayar === 'perBulan') {
+                    faktorPeriodesasi = 1.3; // 130%
+                }
+            } else {
+                if (caraBayar === 'sekaligus') {
+                    faktorPeriodesasi = 1; // 100%
+                } else if (caraBayar === 'perTahun') {
+                    if (jangkaWaktu === 2) faktorPeriodesasi = 1.2;
+                    else if (jangkaWaktu === 3) faktorPeriodesasi = 1.25;
+                    else if (jangkaWaktu === 4) faktorPeriodesasi = 1.3;
+                    else if (jangkaWaktu === 5) faktorPeriodesasi = 1.35;
+                }
+            }
+
+            // Faktor Penyesuaian Total
+            const faktorPenyesuaian = faktorUsaha * faktorPeriodesasi;
+
+            // Total Sewa (untuk seluruh periode)
+            const totalSewa = tarifPokok * faktorPenyesuaian * jangkaWaktu;
+
+            // Tampilkan Hasil
+            const unitLuas = (jenis === 'reklame') ? 'meter (ruang vertikal)' : (jenis === 'bawahTanah' ? 'm³' : 'm²');
+            document.getElementById('result').innerHTML = `
+                <p>Luas Dimanfaatkan: ${luas.toLocaleString()} ${unitLuas}</p>
+                <p>Koefisien Nilai Sewa: ${(koefisien * 100).toFixed(2)}%</p>
+                <p>Tarif Pokok Sewa (per tahun): Rp ${tarifPokok.toLocaleString()}</p>
+                <p>Faktor Penyesuaian: ${(faktorPenyesuaian * 100).toFixed(2)}%</p>
+                <p>Jangka Waktu: ${jangkaWaktu} tahun</p>
+                <p><strong>Total Sewa (untuk ${jangkaWaktu} tahun): Rp ${totalSewa.toLocaleString()}</strong></p>
+            `;
+        }
+    </script>
+</body>
+</html>
