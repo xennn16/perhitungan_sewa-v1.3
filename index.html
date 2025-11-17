@@ -52,7 +52,7 @@
         .result {
             margin-top: 20px;
             padding: 10px;
-            background-color: #e0ffff; /* Biru sangat muda */
+            background-color: #e0ffff; 
             border-radius: 4px;
             font-weight: bold;
         }
@@ -73,7 +73,6 @@
                 <option value="jembatan">Pemasangan Media Iklan di pada bangunan jembatan </option>
             </select>
 
-            <!-- Fields for Bawah Tanah -->
             <div id="bawahTanahFields" class="hidden">
                 <label for="panjang">Panjang Galian (m):</label>
                 <input type="number" id="panjang" step="0.01">
@@ -85,7 +84,6 @@
                 <input type="number" id="tinggi" step="0.01">
             </div>
 
-            <!-- Fields for Reklame -->
             <div id="reklameFields" class="hidden">
                 <label for="panjangReklame">Panjang Papan Reklame (m):</label>
                 <input type="number" id="panjangReklame" step="0.01">
@@ -97,7 +95,6 @@
                 <input type="number" id="jumlahTiang" value="2" step="1">
             </div>
 
-            <!-- Fields for Jembatan -->
             <div id="jembatanFields" class="hidden">
                 <label for="panjangJembatan">Panjang Ruang Tayang Media Iklan (m):</label>
                 <input type="number" id="panjangJembatan" step="0.01">
@@ -108,8 +105,9 @@
             <label for="nilaiTanah">Nilai Tanah/Bangunan per m²:</label>
             <select id="nilaiTanah">
                 <option value="">Pilih Nilai</option>
-                <option value="2178000">JLN Saleh Sungkar 1 (Mataram) - Rp 2,178,000</option>
-                <option value="563625">Rumak - BTS Kota Gerung - Rp 563,625</option>
+                <option value="5418000">Jl. Airlangga no 28 Mataram - Rp 5.418.000</option>
+                <option value="2178000">JLN Saleh Sungkar 1 (Mataram) - Rp 2.178.000</option>
+                <option value="563625">Rumak - BTS Kota Gerung - Rp 563.625</option>
                 <option value="3000000">Lainnya 1 - Rp 3,000,000</option>
                 <option value="5000000">Lainnya 2 - Rp 5,000,000</option>
                 <option value="15000000">Lainnya 2 - Rp 15,000,000</option>
@@ -140,7 +138,7 @@
                 </select>
             </div>
 
-            <label for="jangkaWaktu">Jangka Waktu Sewa (tahun):</label>
+            <label for="jangkaWaktu">Jangka Waktu Sewa:</label>
             <select id="jangkaWaktu">
                 <option value="1">1 Tahun</option>
                 <option value="2">2 Tahun</option>
@@ -213,8 +211,6 @@
             } else if (jenis === 'reklame') {
                 const tinggiReklame = parseFloat(document.getElementById('tinggiReklame').value);
                 const jumlahTiang = parseInt(document.getElementById('jumlahTiang').value);
-                // Luas ruang vertikal: jumlah tiang × (tinggi ke atas + tinggi ke bawah)
-                // Asumsi tinggi ke bawah = tinggi ke atas
                 luas = jumlahTiang * (tinggiReklame + tinggiReklame); 
             } else if (jenis === 'jembatan') {
                 const panjang = parseFloat(document.getElementById('panjangJembatan').value);
@@ -284,3 +280,4 @@
     </script>
 </body>
 </html>
+
